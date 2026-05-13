@@ -1,0 +1,35 @@
+{
+  "app": {
+    "bundleName": "com.example.smartclassroom",
+    "vendor": "example",
+    "version": {
+      "code": 1,
+      "name": "1.0.0"
+    }
+  },
+  "deviceConfig": {},
+  "module": {
+    "srcPath": "entry/src/main/ets",
+    "dstPath": "entry",
+    "name": "entry",
+    "deviceType": ["phone"],
+    "distro": {
+      "deliveryWithInstall": true,
+      "moduleName": "entry",
+      "moduleType": "entry",
+      "srcPath": "entry/src/main/ets"
+    },
+    "abilities": [
+      {
+        "name": "EntryAbility",
+        "type": "page",
+        "exported": true,
+        "icon": "$media:icon",
+        "label": "$string:app_name",
+        "description": "$string:entry_description",
+        "orientation": "portrait",
+        "applicationInfo": "$app:applicationInfo"
+      }
+    ]
+  }
+}

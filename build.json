@@ -1,0 +1,45 @@
+{
+  "buildOptions": {
+    "features": [
+      "hardware_display",
+      "hardware_gpio",
+      "hardware_i2c",
+      "hardware_pwm"
+    ],
+    "externalNativeOptions": {
+      "arguments": "-DCMAKE_BUILD_TYPE=Release",
+      "cxxFlags": "-std=c++11 -fPIC",
+      "ldFlags": "-lm -lpthread"
+    }
+  },
+  "targets": {
+    "target1": {
+      "type": "shared_library",
+      "source": [
+        "entry/src/main/cpp/*.c"
+      ],
+      "output": "out/Release/obj.target/native_bridge",
+      "include_dirs": [
+        "entry/src/main/cpp",
+        "//utils/native/include",
+        "//device/rockchip/rk2206/include"
+      ],
+      "deps": [
+        "//third_party/cjson:cjson"
+      ]
+    },
+    "target2": {
+      "type": "hap",
+      "source": {
+        "hapProfile": "entry/src/main/profile.json",
+        "srcPaths": [
+          "entry/src/main/ets"
+        ]
+      },
+      "output": "out/Release/entry.hap",
+      "deps": [
+        "target1"
+      ]
+    }
+  }
+}

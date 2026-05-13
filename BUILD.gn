@@ -1,0 +1,100 @@
+# BUILD.gn - RK2206智慧教室监控系统编译配置
+# OpenHarmony 3.0 编译配置文件
+
+import("//build/lite/ohos.gni")
+
+# 定义模块
+ohos_shared_library("native_bridge") {
+  sources = [
+    "entry/src/main/cpp/udp_server.c",
+    "entry/src/main/cpp/relay_control.c",
+    "entry/src/main/cpp/oled_display.c",
+    "entry/src/main/cpp/buzzer_control.c",
+    "entry/src/main/cpp/dht11_sensor.c",
+    "entry/src/main/cpp/main.c",
+    "entry/src/main/cpp/native_bridge.c",
+  ]
+  
+  include_dirs = [
+    "entry/src/main/cpp",
+    "//utils/native/include",
+    "//device/rockchip/rk2206/include",
+  ]
+  
+  cflags = [
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+  ]
+  
+  cflags_cc = [
+    "-std=c++11",
+  ]
+  
+  ld_flags = [
+    "-lm",
+    "-lpthread",
+  ]
+  
+  deps = [
+    "//third_party/cjson:cjson",
+  ]
+  
+  public_deps = [
+    "//base/global/i18n_lite:i18n",
+  ]
+  
+  feature_selections = [
+    "//base/startup/bootstrap_lite:bootstrap",
+  ]
+  
+  system_feature = "hardware_display"
+}
+
+# 定义hap应用
+ohos_hap("entry") {
+  deps = [
+    ":native_bridge",
+  ]
+  
+  hap_profile = "entry/src/main/profile.json"
+  
+  sdk_type = "app"
+  
+  packages = [
+    "entry/src/main/ets/pages/Index.ets",
+    "entry/src/main/ets/native/NativeBridge.ts",
+  ]
+  
+  assets = [
+    "entry/src/main/assets/",
+  ]
+}
+
+# 定义完整的系统镜像
+ohos_image("smart_classroom_image") {
+  deps = [
+    ":entry",
+  ]
+  
+  image_list = [
+    "system",
+  ]
+}
+
+# 定义测试目标
+group("test") {
+  testonly = true
+  
+  deps = [
+    ":entry_test",
+  ]
+}
+
+# 定义清理目标
+group("clean") {
+  deps = [
+    ":clean_native",
+    ":clean_hap",
+  ]
+}
